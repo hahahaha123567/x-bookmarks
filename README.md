@@ -1,18 +1,11 @@
 # X 收藏知识库
 
-持续增量整理的 X 收藏知识库，包含两份核心文档：
+持续增量整理的 X 收藏知识库，包含两份核心 Markdown 文档：
 
-- [编程与技术深度整合长文](./X收藏编程与技术深度整合-2026-12-01.md)（站内路由：`/tech`）
-- [X 收藏全量主题整理索引](./X收藏主题整理-2026-11-30.md)（站内路由：`/bookmarks`）
+- **[编程与技术深度整合长文](./X收藏编程与技术深度整合-2026-12-01.md)**：围绕 AI 编程与 Agent 工作流、验证与 CI 交付、软件架构与抗熵治理、语言与形式化验证、分布式系统与数据库、AI 工程生态、开源协作七大主题深度整合（136 篇技术帖）。
+- **[X 收藏全量主题整理索引](./X收藏主题整理-2026-11-30.md)**：按 7 大一级主题归档的全部收藏书签，每条附中文摘要与原帖直达链接（199 篇）。
 
-## 本地预览与构建
+## 阅读建议
 
-```zsh
-npm install
-npm run docs:dev     # 本地预览
-npm run docs:build   # 生成静态站点到 .vitepress/dist
-```
-
-## GitHub Pages 自动部署
-
-仓库已内置 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)。推送到 `main` 分支后，在 GitHub 仓库的 **Settings → Pages → Source** 中选择 **GitHub Actions**，即可自动构建并发布在线阅读站。
+- 在 GitHub 网页打开文档后，可点击正文右上角的 **Outline（目录图标）** 快速跳转章节。
+- 本地或浏览器阅读推荐搭配支持大纲导航的 Markdown 渲染插件（如 `docu.md`）或 Obsidian / Typora。
