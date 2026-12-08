@@ -1,11 +1,5 @@
-# Ephemeral bookmark fetch cache & raw scraped articles
-data/pending/
-
-# Python bytecode cache
-__pycache__/
-*.pyc
-
-# OS & editor files
-.DS_Store
-*.swp
-*.swo
+# Only track the output Markdown files, README.md, and .gitignore
+*
+!.gitignore
+!README.md
+!X收藏*.md
