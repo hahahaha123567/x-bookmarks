@@ -1,16 +1,18 @@
 # X 收藏帖子主题整理
 
 - 整理日期：2026-11-30
-- 最近增量刷新：2026-12-24（新增 3 条，其中编程与技术 2 条）
-- 帖子发布时间范围：2026-04-18 至 2026-12-21
-- 已整理：175 条唯一内容（含 3 篇外部文章），每条附一句简介和原帖/原文链接。
+- 最近增量刷新：2026-12-29（新增 14 条，其中编程与技术 13 条）
+- 帖子发布时间范围：2026-04-18 至 2026-12-29
+- 已整理：189 条唯一内容（含 3 篇外部文章），每条附一句简介和原帖/原文链接。
 - 完整性说明：2026-11-30 初次全量分页读取在 184 条后遇到重复游标，未返回可证明列表已到底的完成回执；2026-12-02 增量读取最近 40 条书签，自第 8 条起与既有索引衔接，确认新增 8 条均已纳入；仍不能确认早期历史列表是否包含全部收藏。
 - 归类说明：编程内容按 Agent 工作流、测试交付、架构、语言与形式化、分布式数据系统、AI 工程和开源学习细分；外链或图片缺少正文时单独标明不确定性。
 
-## 编程与技术（118 条）
+## 编程与技术（131 条）
 
-### AI 编程与 Agent 工作流（24 条）
+### AI 编程与 Agent 工作流（26 条）
 
+- 实测 Thariq 的反 AI slop 提示词（输出未写明的审美设计取舍与备选项）：报告更完整、思考 Token +70%、费用 +36%/耗时 +14%，但仅约两成备选出现在前置思考中，更适合作为开放式界面/新功能的可选菜单 [原帖](https://x.com/dotey/status/2137437601707487394)
+- 回应团队引入 SDD 争议：不要为 SDD 而搞 SDD，代码才是唯一真相，关键是交代问题/验收标准/验证方式与小步快跑；并引述《Plan mode is dead》阐述规划正融入连续执行循环 [原帖](https://x.com/dotey/status/2135673800440127872)
 - （2026-04 原稿、2026-12 校准修订）提出从对话、工作流、自主智能体迈向第四阶段“工程智能体（Engineered Agent）”：流程编排是工程问题而非智能问题，区分决策路径质检与执行路径硬闸，主张将稳定高频的方法类记忆“毕业”为可审计脚本与混合骨架，并用 2026 下半年 Temporal Agent Kit、Code Mode、TraceCompiler、SkillCompiler、Freehand 与 ClawHavoc 等进展逐一对照校准。 [原文](https://github.com/xicilion/thoughts/blob/main/ai/%E6%99%BA%E8%83%BD%E4%BD%93%E6%BC%94%E8%BF%9B%E4%B8%8E%E4%B8%8B%E4%B8%80%E9%98%B6%E6%AE%B5%E6%9E%84%E6%83%B3.md) <!-- id:ext_f6db147422d7 -->
 - 结合 OpenAI 沙箱留言板、Anthropic 群体动力学研究与 Raft 产品实践，指出真正的 Multi-Agent 是在干净、共享、低熵的持久化工作区中自生长出的异步协作网络，并以工作区颗粒度拆分降低 Memory 检索熵、平衡 AX 与 UX。 [原帖](https://x.com/jakevin/status/2134614270927380843)
 - 长文《Gemini 4 实现了 Agentic 软件工程》复盘用 Carbon（Swarm 模式消耗 18 亿 Token）联合 Opus/Astra“三司会审”重构 Rust 日志库 Logforth 的全过程，涵盖设计先行、清空旧测试上下文、仓库级 `deslopify` 技能及 Gemini 4 的高抽象对话优势。 [原帖](https://x.com/tison1096/status/2128793535063511337)
@@ -55,8 +57,10 @@
 - 总结 Vibe Coding 下仍需分层架构、自动测试、CI、发布验证和可复用 Skill。 [原帖](https://x.com/dotey/status/2094103823362974202)
 - 介绍一套高标准代码审查 Skill，重点删除复杂分支、控制文件规模并警惕非原子更新。 [原帖](https://x.com/vikingmute/status/2092059170812108811)
 
-### 软件架构与工程治理（13 条）
+### 软件架构与工程治理（15 条）
 
+- 王巍（onevcat）连载《中大型 AI 项目工程治理》（上/下），系统梳理 CDD 代码腐烂、决策锚与切片、对抗式 review 轮次上限、测试减法、模块硬边界及星型多 Agent 工作小组实践 [原帖](https://x.com/onevcat/status/2137495571057545603)
+- 强调审查 AI 产出时要盯紧命名与模块化，一旦出现异常依赖或抽象符号引用须及时介入，否则代码腐化极快 [原帖](https://x.com/tison1096/status/2137022808169611626)
 - 提出从真实入口分析全程序可达性来识别冗余代码与资源，逐步删除并用测试和输出基线检查行为。 [原帖](https://x.com/chenchengpro/status/2129906800980041948)
 - 反思过去一年高强度使用 Agent 写代码的体验，指出代码产出变快但项目并未更易维护，并分享中大型项目中与 AI 协作的工程治理与开发流程长文（上半部分）。 [原帖](https://x.com/onevcat/status/2129027192650858950)
 - 详述 BaoCut 字幕翻译的六步工程管线，涵盖词级时间戳对齐、diff 降本断句、上下文分页翻译与 Rust 渲染。 [原帖](https://x.com/dotey/status/2128196006265164000)
@@ -71,8 +75,10 @@
 - 用 BaoCut 说明 AI 双语字幕对齐中的语音识别、说话人、翻译切分和时间轴难点。 [原帖](https://x.com/dotey/status/2110506741888590241)
 - 介绍用分拆 PR 清理 Rust Disk Cache 中的 AI 生成冗余代码，同时保留核心设计价值。 [原帖](https://x.com/tison1096/status/2102430640528601156)
 
-### 编程语言、算法与形式化方法（7 条）
+### 编程语言、算法与形式化方法（9 条）
 
+- 由 apache/asyncband PR #582 引发对 Rust async 状态机膨胀与 impl Future 文档割裂的反思，强调全仓库一致规则优于局部特化 [原帖](https://x.com/tison1096/status/2137499942445056478)
+- 发布开源静态数据表示法 Delin：显式定界、缩进无关、点路径折叠、Zig 风格原始多行文本与确定性双向往返，克制只做纯静态数据并兼容 JSON [原帖](https://x.com/tison1096/status/2137709425729438149)
 - 指出在 AI 编程场景下语言抽象层次越低越浪费 Token 且更易迅速腐化为屎山——既然 AI 可在高抽象层思考，强行让其写 C 或汇编的边际 Token 成本极不划算。 [原帖](https://x.com/geniusvczh/status/2134111697422160351)
 - 分析 Rust HyperLogLog 实现中的锁字段、抽象成本和技术债取舍。 [原帖](https://x.com/tison1096/status/2117824473495986453)
 - 回顾从 Java 转 Rust 时因 Future 和 Iterator 心智模型不同而遇到的适应问题。 [原帖](https://x.com/tison1096/status/2108216930595397639)
@@ -81,8 +87,11 @@
 - 以 Paxos、Raft、TLA+ 和 Jepsen 为例讨论形式化验证依赖的现实假设。 [原帖](https://x.com/tison1096/status/2102798692298395727)
 - 讨论 Rust 异步原语的功能边界、同步异步适配和公开 API 复杂度取舍。 [原帖](https://x.com/tison1096/status/2092854321193132451)
 
-### 分布式系统、数据库与可观测性（26 条）
+### 分布式系统、数据库与可观测性（29 条）
 
+- 分享 Linux 内存低水位排查分级指南（PageCache/buffer、高阶内存碎片与 slab/pgscand、内核堆栈耗时），附 5 年未重启机器、Aegis 与 rsyslogd 泄露 1.9G 实战案例 [原帖](https://x.com/plantegg/status/2137471459345977438)
+- 深度拆解 DeepSeek 3FS vnext 架构（USRBIO、FoundationDB 元数据、CRAQ+整数规划放置、Rust chunk_engine、KVCache 直连与纠删码），并论证其不适合作为常规 Agent Sandbox 工作区文件系统 [原帖](https://x.com/gaocegege/status/2135387601037373518)
+- 呼应 3FS 文章总结 AI Infra 存储五点判断：存储是 low hanging fruit 与生存底线，FUSE+bypass 复兴，AI Infra 团队需具备结合 NVMe 的 Kernel Module 定制能力 [原帖](https://x.com/Manjusaka_Lee/status/2135468993851068716)
 - 指出具备一定规模的应用需要框架层面自带开箱即用的性能分析与可观测性能力（如早期 Java Spring Actuator 与各组件的集成），而当下许多现代技术栈仍缺乏同类内置支撑。 [原帖](https://x.com/strrlthedev/status/2134076244438425974)
 - 对比复盘阿里云 2023-11-12 白名单刷新超时无校验下发故障与华为云 2026-07-26 管控缺陷致百万级实例跨区锁定关停事故，强调云管控高危操作必须具备熔断与人工二次确认。 [原帖](https://x.com/plantegg/status/2087720345084031195)
 - 梳理云厂商管控面三类典型事故（白名单脚本超时无灰度、元数据库磁盘写满、DAS 监控缺失误锁实例）及华为云无灰度全量升级停机事件，建议谨慎选用重管控云服务。 [原帖](https://x.com/plantegg/status/2081533929799176576)
@@ -110,8 +119,9 @@
 - 讨论业务系统的数据管理和表结构拆分，以及配置元数据何时应进入数据库。 [原帖](https://x.com/tison1096/status/2102427750829334987)
 - 通过 Kafka 消息时间轨迹拆分 Broker、复制、网络和消费者延迟以定位慢点。 [原帖](https://x.com/plantegg/status/2100046488454009315)
 
-### AI 工程、模型应用与工具生态（12 条）
+### AI 工程、模型应用与工具生态（13 条）
 
+- 参与 xuanwo 小模型训练挑战并发布 ettin-opendal-zebro v0.1.0（32M/17M），零 PyTorch、无外部 API，单核非 VNNI x86 跑一条 PR 仅 226ms/103ms [原帖](https://x.com/monoumaru/status/2136469081805214174)
 - 长文《Super Input：下一代 AI 超级应用的机会》：指出模型 Output 能力日趋同质化，下一代 AI 应用的核心壁垒在于“Super Input, Minimal Output”，其两大基石是第三人称视角的持续实时智能注意力与第一人称视角的心智理论（Theory of Mind）。 [原帖](https://x.com/yusen/status/2134858025735500233)
 - 预告系列博客首篇，探讨为何公开 Benchmark 常与真实体感脱节，以及为何 Vibe Check 能捕捉到多数榜单忽略的模型隐性维度。 [原帖](https://x.com/xdotli/status/2128639659278479540)
 - 整理 Anthropic Agent Infra 六大模块技术阅读路线，辨析 Always-on Runtime、Context 压缩/清理/记忆、Orchestrator-Workers 与 A2A 及轨迹级评测安全。 [原帖](https://x.com/SuSu698822/status/2127792615206846971)
@@ -125,8 +135,11 @@
 - 讨论用 Codex Computer Use 操作 iPhone 镜像并读取手机应用信息的可能性。 [原帖](https://x.com/vista8/status/2103044150161744162)
 - 梳理 AI 应用工程的模型、数据、Agent、评估和迭代能力，并强调动态判断的重要性。 [原帖](https://x.com/chenchengpro/status/2091767775375311354)
 
-### 开源协作与技术学习（20 条）
+### 开源协作与技术学习（23 条）
 
+- 强调零项目上下文的 Agent 扫 bug 与重构 PR 只会消耗维护者注意力，鼓励从自己真实项目的使用痛点出发做开源贡献 [原帖](https://x.com/xuanwo/status/2137144264836690355)
+- 借 Brooks《没有银弹》的本质复杂性与偶然复杂性解析 AI 现状：AI 极大消除了偶然复杂性，剩下的本质复杂性即「品味」，反驳“大睡理论” [原帖](https://x.com/siqileo/status/2137116424388960504)
+- 推荐《Fundamentals of Software Architecture: A Modern Engineering Approach》，认为 AI 时代开发者正从编码者转向项目架构者 [原帖](https://x.com/huangzworks/status/2136021527934238904)
 - 从 Zig 与 Godot 的 AI Ban、开源与职场学徒制及缄默知识出发，借用 Jon Gjengset 三问将 AI 时代程序员的核心价值凝练为判断力：定义真问题与 ROI（Build the Right Thing）、把握 source of truth 边界（Build the Thing Right）及在真实世界验证成效（Run It Right）。 [原文](https://jt26wzz.com/posts/0017-the-value-of-programmers-in-the-ai-era/) <!-- id:ext_763454ae8c77 -->
 - 发布开源在线书《性能与代价（Speed is not free）》，用十二章正文与八篇附录完整记录抢座系统从 300 座位演进至 3 亿用户/7.8 万 QPS 的每一步优化与代价，并呈现人机协作性能工程全过程。 [原帖](https://x.com/marchliu/status/2131797120600735895)
 - 分享自制的 21 期《LLM in One Minute》核心概念短视频合集，涵盖从 Tokenizer 到 RLVR 的大模型基础知识。 [原帖](https://x.com/dongxi_nlp/status/2128760927260758094)
@@ -177,8 +190,9 @@
 - 用 Agent 的 goal 命令追问候选人是否理解 Harness 中验收、持久化、预算和上下文管理难点。 [原帖](https://x.com/LinearUncle/status/2103689404133089484)
 - 提出让候选人用自己的 Agent 总结一年工作，再结合岗位描述分析优缺点。 [原帖](https://x.com/plantegg/status/2100950827800088829)
 
-## 经济、投资与公共政策（27 条）
+## 经济、投资与公共政策（28 条）
 
+- 观察 A 股、美股、比特币等风险资产与流动性高度相关，指出美联储鹰鸽指数与中国信贷脉冲约领先 3 个月 [原帖](https://x.com/MacroMargin/status/2135709772536226277)
 - 解读 Google DeepMind 论文《Organizing Intelligence》的组织经济学模型，用“单兵胜任力 θ”与“多体协同力 y*”两条正交曲线推导 AI 冲击的四个阶段（稀缺租金压缩、水平与规模分离致协调者工资反超专家、跨过科斯天花板后的市场集中与重组效应陷阱、利基市场李嘉图比较优势），并指出层级架构、异质模型、算力瓶颈、垄断壁垒、法律责任与总需求六道现实摩擦。 [原文](https://mizore.blog/posts/organizing-intelligence/) <!-- id:ext_1067271282e4 -->
 - 以 5A 游戏开发成本被 AI 压低十倍但营销成本仍维持高位的案例，指出注意力稀缺决定了入局门槛不变，AI 短期与长期都可能先造成大规模从业者失业与有效需求萎缩。 [原帖](https://x.com/Alinsees/status/2133413124065710247)
 - 2.2 万字 X 长文《许家印和他的朋友们》：梳理许家印从农村寒门到首富再到 2026 年 8 月一审获无期徒刑的三十年轨迹，剖析恒大高杠杆扩张、政商朋友圈演替、多元化失血、财务造假与土地财政制度背景。 [原帖](https://x.com/t66ylab/status/2131608451906519331)
